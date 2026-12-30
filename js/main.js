@@ -13,7 +13,7 @@ matchMedia('(min-width:761px)').onchange=()=>menu(false);
 addEventListener('scroll',()=>document.body.classList.toggle('compact',scrollY>40),{passive:true});
 
 if(page==='home'){
- document.querySelectorAll('[data-img]').forEach(f=>f.insertAdjacentHTML('afterbegin',pic(IMG[f.dataset.img],f.querySelector('figcaption')?.textContent||(f.dataset.img==='hero'?'Modern residence exterior':'Minimal interior'))));
+ document.querySelectorAll('[data-img]').forEach(f=>f.insertAdjacentHTML('afterbegin',pic(IMG[f.dataset.img],f.querySelector('figcaption')?.textContent||(f.dataset.img==='hero'?'Modern villa with a reflecting pool at twilight':'Minimal interior'))));
  $('#work').innerHTML=PROJECTS.map((p,i)=>`<a class="card c${i+1}" href="project.html?id=${p.id}">${pic(p.imgs[0],p.name)}<span class="cap"><small>0${i+1}</small><span><h3>${p.name}</h3>${p.place}</span><i>↗</i></span></a>`).join('');
  $('#services').innerHTML=SERVICES.map((s,i)=>`<li><small>0${i+1}</small><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
  $('#notes').innerHTML=NOTES.map(n=>`<article>${pic(n.img,n.title)}<p class="label">${n.cat}, ${n.date}</p><h3>${n.title}</h3><a class="link" href="article.html?id=${n.id}" aria-label="Read ${n.title}">Read article <i>↗</i></a></article>`).join('');
